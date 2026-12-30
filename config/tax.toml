@@ -1,0 +1,64 @@
+# Capital gains tax on listed Indian shares, for a resident individual.
+# An estimate for backtests, not a tax filing.
+#
+# - *_pct values are percentages: 20 means 20%.
+# - A financial year is named by the year it starts in: 2024 is 1 April 2024 to
+#   31 March 2025.
+# - Left out: surcharge, the 10% tax on dividends above Rs 10 lakh a year
+#   (April 2016 to March 2020), any unused basic exemption, and the anti-avoidance
+#   rules on buying around a bonus or dividend.
+
+long_term_after_months = 12 # Longer than this is long term
+loss_carry_forward_years = 8
+dividend_pct = 20 # An assumed rate. The year's cess is added to it.
+
+# Shares bought up to this date and sold as long term after March 2018 may use
+# their highest price on this date as the cost, if it is higher.
+grandfathered_until = 2018-01-31
+
+# Rates by date of sale
+[[rates]]
+effective_from = 2008-04-01
+short_term_pct = 15
+long_term_pct = 0 # Not taxed. See long_term_taxed below
+source = "https://www.incometaxindia.gov.in/w/section-111a-21"
+
+[[rates]]
+effective_from = 2018-04-01
+short_term_pct = 15
+long_term_pct = 10
+source = "https://pib.gov.in/PressReleasePage.aspx?PRID=2036604"
+
+[[rates]]
+effective_from = 2024-07-23
+short_term_pct = 20
+long_term_pct = 12.5
+source = "https://pib.gov.in/PressReleasePage.aspx?PRID=2036604"
+
+# Rules for a whole financial year
+[[years]]
+from_year = 2008
+long_term_taxed = false # Gains were exempt, so losses could not be used either
+long_term_exemption = 0
+dividends_taxed = false # The company paid the tax
+cess_pct = 3
+source = "https://www.nishithdesai.com/default.aspx?id=8527 and https://cleartax.in/s/budget-2018-health-education-cess"
+
+[[years]]
+from_year = 2018
+long_term_exemption = 100_000
+dividends_taxed = false
+cess_pct = 4
+source = "https://www.incometaxindia.gov.in/w/section-112a-65"
+
+[[years]]
+from_year = 2020 # Dividends are taxed from 1 April 2020
+long_term_exemption = 100_000
+cess_pct = 4
+source = "https://taxguru.in/income-tax/abolition-ddt-impact.html"
+
+[[years]]
+from_year = 2024 # Covers the whole year, including sales before 23 July 2024
+long_term_exemption = 125_000
+cess_pct = 4
+source = "https://www.bajajfinserv.in/investments/section-112a-income-tax-act"

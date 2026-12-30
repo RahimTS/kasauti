@@ -1,0 +1,2 @@
+# Sample NSE files must keep their exact bytes
+tests/**/fixtures/* -text

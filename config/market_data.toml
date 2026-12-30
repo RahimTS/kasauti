@@ -1,0 +1,96 @@
+# Which rows of the NSE price files count as company shares. All other rows are
+# left out of the stored prices, and counted in the build report.
+
+[shares]
+series = ["EQ", "BE", "BZ"] # Main board only. SM and ST are SME shares.
+isin_prefixes = ["INE", "IN9"] # Companies. INF is funds, IN0 is government.
+isin_security_types = ["01"] # Characters 8-9 of the ISIN. 20 is rights.
+
+[limits]
+max_csv_bytes = 50_000_000 # Refuse anything larger when unzipping
+
+[checks]
+large_move_pct = 20 # Most shares cannot move further than this in a day
+average_price_tolerance_pct = 0.1 # Turnover / volume should lie within low-high
+prev_close_tolerance = 0.005 # Rupees. Prices have two decimals.
+
+[history]
+# Without an ISIN, only the symbol links a stock to its past. After a longer
+# break than this, treat it as a new stock, because symbols are reused.
+max_gap_without_isin_days = 90
+# A new symbol may be a rename if another stock stopped trading at the same
+# price no more than this many days earlier.
+rename_window_days = 30
+# Renames you have confirmed, where the symbol and ISIN changed together:
+# { date = 2024-07-08, old_symbol = "OLD", new_symbol = "NEW" }
+confirmed_renames = [
+    { date = 2014-03-14, old_symbol = "CASTROL", new_symbol = "CASTROLIND" },
+    { date = 2020-11-05, old_symbol = "SUBEX", new_symbol = "SUBEXLTD" },
+    { date = 2022-05-24, old_symbol = "SUPPETRO", new_symbol = "SPLPETRO" },
+]
+
+[actions]
+# A split or bonus is flagged if the price on the day is further than this from
+# what it should be. Events that move the price by less cannot be verified.
+price_tolerance_pct = 25
+# A rights issue is adjusted only if the price on the day then fits this closely.
+# Half fit within 2%, and nine in ten within 8%.
+rights_tolerance_pct = 10
+# Prices further from the ex-date than this are too old or too new to compare.
+price_check_window_days = 7
+# Most stocks cannot open this far from their last close. If one does with no
+# known reason, an event is probably missing, so the return may be false.
+unexplained_gap_pct = 25
+# Ignore smaller gaps. For a very cheap stock, one price step can be over 25%.
+unexplained_gap_rupees = 0.25
+# An ISIN normally changes with a split. Flag a change with no split this close.
+isin_change_window_days = 10
+
+[download]
+base_url = "https://nsearchives.nseindia.com/content"
+new_format_from = 2024-07-08
+delay_seconds = 3 # Between requests. Please keep this slow.
+timeout_seconds = 30
+max_attempts = 3 # For timeouts and server errors
+backoff_seconds = 5 # Doubles after each attempt
+# Stop after this many days in a row fail, because NSE is probably refusing.
+stop_after_failures = 2
+# Stop after this many weekdays in a row are not found. No holiday is this long,
+# so the address has probably changed.
+stop_after_not_found = 8
+# A file still not found this long after its date is not asked for again.
+settled_after_days = 7
+# Trading days that fall on a weekend. The data checks report any that are missing.
+weekend_sessions = [
+    2012-01-07, # The next seven Saturdays: special sessions
+    2012-03-03,
+    2012-04-28,
+    2012-09-08,
+    2013-05-11,
+    2014-03-22,
+    2015-02-28, # Budget
+    2013-11-03, # Diwali
+    2016-10-30, # Diwali
+    2019-10-27, # Diwali
+    2020-02-01, # Budget
+    2020-11-14, # Diwali
+    2023-11-12, # Diwali
+    2024-01-20, # In place of Monday 22 January
+    2024-03-02, # Test of the backup site
+    2024-05-18, # Test of the backup site
+    2025-02-01, # Budget
+    2026-02-01, # Budget
+    2026-11-08, # Diwali
+]
+
+[universe]
+# Starting values, not tuned. Which stocks may be bought on a given day.
+series = ["EQ"] # Normal trading only. BE and BZ are restricted.
+history_days = 252 # Market days of past prices needed, about a year
+min_traded_pct = 90 # Share of those days on which the stock traded
+turnover_days = 126 # Market days used for the median traded value
+min_median_turnover = 10_000_000 # Rupees a day
+max_stocks = 500 # Keep the most traded
+# Demergers, and rights issues and splits that do not fit the price, leave a false
+# return. Keep the stock out until it is older than the longest lookback.
+exclude_after_event_days = 370 # Calendar days

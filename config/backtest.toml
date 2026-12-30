@@ -1,0 +1,30 @@
+# How backtests fill orders and handle unusual events.
+
+# Set aside before any strategy was tested. Use once, for the final check.
+holdout_from = 2025-01-01
+
+# A stock with one price all day, at least this far from the last close, is
+# locked at its limit: no buying when up, no selling when down.
+locked_move_pct = 1.5
+# Keep trying to buy for this many market days. Sales are tried until done.
+buy_days = 5
+
+# A held stock's demerged business is valued from the fall in price at the open.
+# If the open is exactly at one of these limits, the close is used instead.
+price_limits_pct = [5, 10, 20]
+# NSE calls many demergers a "scheme of arrangement", but not every scheme hands
+# anything out. One counts if the price falls at least this much.
+scheme_drop_pct = 5
+
+# After the stop at a 30% fall, a backtest waits this long in cash, then starts
+# again and measures falls from there. A starting value, not tested. Without this
+# setting it never restarts. In live trading, only the owner restarts.
+restart_after_months = 6
+
+# A holding with no trades for this many market days, and none later, has been
+# merged or delisted. It is closed at its last price.
+closed_after_days = 10
+# Holdings that ended with nothing, by the symbol and last day of trading
+worthless = [
+    { symbol = "LAKSHVILAS", last_day = 2020-11-25 }, # Shares cancelled
+]

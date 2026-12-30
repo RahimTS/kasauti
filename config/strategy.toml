@@ -1,0 +1,12 @@
+# The momentum strategy, and every variation to test. The grid was fixed before
+# any results were seen. Adding to it adds to the variations tried.
+
+[momentum]
+universe_size = 200 # Rank only the most traded stocks
+lookback_months = [12, 6] # Returns to rank by, with equal say
+trend_days = 200 # Market days in the Nifty 500 average
+
+[momentum.grid]
+rebalance_months = [1, 3, 6]
+holdings = [5, 10, 15]
+trend_filter = [false, true]

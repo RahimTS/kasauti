@@ -1,0 +1,21 @@
+# Limits on the whole portfolio. Used by backtests, paper and live trading.
+
+# Drawdown is the fall from the highest portfolio value.
+reduce_at_drawdown_pct = 15 # A starting value to test
+reduced_exposure_pct = 50 # Share of the target that stays invested
+# When to return to full exposure:
+# "recovery"  once the fall is less than restore_below_drawdown_pct
+# "none"      never cut, and rely on the stop alone
+# "timed"     after restore_after_months
+# "market"    at the first monthly check when the market index is not below its
+#             average over market_average_days
+# After "timed" and "market", the next cut is measured from that day's value.
+middle_step = "recovery"
+restore_below_drawdown_pct = 10
+restore_after_months = 3
+market_average_days = 200
+stop_at_drawdown_pct = 30 # Sell everything and wait for the owner
+
+# The most to trade in one stock in a day, as a share of its usual traded value
+max_order_turnover_pct = 1
+turnover_days = 126 # Market days used for the usual (median) traded value

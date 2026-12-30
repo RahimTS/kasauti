@@ -1,0 +1,15 @@
+# The index funds a strategy must beat. Their returns are the index with
+# dividends reinvested, less the yearly cost. Buying and selling a fund also
+# costs about 0.006% in stamp duty and STT, which is left out.
+
+[[funds]]
+name = "Momentum 30 fund"
+index = "NIFTY200 MOMENTUM 30"
+yearly_cost_pct = 0.9 # The highest quoted. Another site shows 0.39%.
+source = "https://www.indmoney.com/mutual-funds/scheme/1006372/uti-nifty200-momentum-30-index-fund-direct-growth"
+
+[[funds]]
+name = "Nifty 500 fund"
+index = "NIFTY 500"
+yearly_cost_pct = 0.5
+source = "Assumed"

@@ -1,0 +1,232 @@
+# Zerodha equity delivery charges on NSE, by the date they took effect.
+#
+# - *_pct values are percentages: 0.1 means 0.1%.
+# - exchange_pct is all-in: NSE's transaction charge plus its investor
+#   protection fund (IPFT) levy, because both are charged on turnover.
+# - `unconfirmed` lists values with no source for that period. Resolve them
+#   before relying on a backtest that covers those dates.
+# - Trades before the first set are refused.
+# - The broker's own charges are today's throughout: no brokerage, and 13.50 plus
+#   tax for a sale. Zerodha charged brokerage in the oldest years, but the point
+#   is what the strategy would cost you.
+# - Until 1 July 2020 stamp duty was paid on both sides and varied by state. Most
+#   charged about Rs 1,000 per crore, says Zerodha's notice of January 2020.
+# - gst_pct is service tax, with its cesses, until July 2017.
+
+[slippage]
+pct_per_side = 0.1 # An assumption. Replace with real fills.
+
+[[rates]]
+effective_from = 2012-01-01 # Service tax at 10.3%, then 12.36%
+brokerage_pct = 0
+stt_pct = 0.125
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 10.3
+dp_charge = 14.89
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://taxguru.in/?p=48551 (STT) and https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2012-04-01
+brokerage_pct = 0
+stt_pct = 0.125
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 12.36
+dp_charge = 15.17
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2012-07-01 # STT cut from 0.125%
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 12.36
+dp_charge = 15.17
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://taxguru.in/?p=48551"
+
+[[rates]]
+effective_from = 2015-06-01
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 14
+dp_charge = 15.39
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2015-11-15
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 14.5
+dp_charge = 15.46
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2016-06-01
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 20
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 15
+dp_charge = 15.53
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge", "sebi_per_crore"]
+source = "https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2017-04-01 # SEBI fee cut from Rs 20
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 15
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 15
+dp_charge = 15.53
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge"]
+source = "https://scroll.in/a/826750 and NSE/FA/34501"
+
+[[rates]]
+effective_from = 2017-07-01 # GST replaces service tax
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 15
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge"]
+source = "https://factly.in/history-service-tax-5-15"
+
+[[rates]]
+effective_from = 2019-04-03 # SEBI fee cut from Rs 15
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 10
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge"]
+source = "https://nsearchives.nseindia.com/content/circulars/FA40632.pdf"
+
+[[rates]]
+effective_from = 2020-06-01 # SEBI fee relief begins
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 5
+stamp_duty_pct = 0.01
+stamp_duty_sell_pct = 0.01
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["exchange_pct", "stamp_duty_pct", "stamp_duty_sell_pct", "dp_charge"]
+source = "SEBI PR 24/2020"
+
+[[rates]]
+effective_from = 2020-07-01 # Uniform stamp duty begins
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00325
+sebi_per_crore = 5 # Halved from June 2020 to March 2021
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.93 # 13.50 + GST
+unconfirmed = ["stt_pct", "exchange_pct", "gst_pct", "dp_charge"]
+source = "https://zerodha.com/z-connect/zerodha/announcements/uniform-stamp-duty and SEBI PR 24/2020"
+
+[[rates]]
+effective_from = 2021-01-01 # NSE raises transaction charges by about 6%
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00345
+sebi_per_crore = 5
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["stt_pct", "gst_pct", "dp_charge"]
+source = "https://zerodha.com/marketintel/bulletin/347967/revision-in-transaction-charges-and-stt-from-1st-april-2023"
+
+[[rates]]
+effective_from = 2021-04-01 # SEBI fee relief ends
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00345
+sebi_per_crore = 10
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["stt_pct", "gst_pct", "dp_charge"]
+source = "SEBI PR 24/2020"
+
+[[rates]]
+effective_from = 2023-04-01 # Rise rolled back to 0.00325%; IPFT assumed to be 0.0001%
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00335
+sebi_per_crore = 10
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["stt_pct", "exchange_pct", "gst_pct", "dp_charge"]
+source = "https://zerodha.com/marketintel/bulletin/347967/revision-in-transaction-charges-and-stt-from-1st-april-2023"
+
+[[rates]]
+effective_from = 2024-04-01 # 0.00322%; IPFT assumed to be 0.0001%
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00332
+sebi_per_crore = 10
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.93
+unconfirmed = ["stt_pct", "exchange_pct", "gst_pct", "dp_charge"]
+source = "https://zerodha.com/marketintel/bulletin/373933/revision-in-nse-transaction-charges-from-april-1-2024"
+
+# 0.00297% + 0.0001% IPFT. From 1 March 2026 NSE split it as 306.99 + 0.01 per
+# crore instead of 297 + 10. The total did not change, so that needs no new set.
+[[rates]]
+effective_from = 2024-10-01
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00307
+sebi_per_crore = 10
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.34 # The date it changed from 15.93 is not known
+unconfirmed = ["stt_pct", "gst_pct", "dp_charge"]
+source = "https://zerodha.com/marketintel/bulletin/391488/revision-in-transactions-charges-from-1st-october-2024 and NSE/FA/73061"
+
+[[rates]]
+effective_from = 2026-12-30 # The date these rates were checked
+brokerage_pct = 0
+stt_pct = 0.1
+exchange_pct = 0.00307
+sebi_per_crore = 10
+stamp_duty_pct = 0.015
+gst_pct = 18
+dp_charge = 15.34
+source = "https://zerodha.com/charges"

@@ -1,0 +1,38 @@
+# How settings are chosen on early years and tested on later ones. Fixed before
+# any results were seen.
+
+# The first day with a year of past prices
+choose_from = 2013-01-02
+cash = 100_000 # Settings are chosen at this amount
+other_cash = [10_000, 1_000_000] # The chosen settings are also run with these
+# When choosing, leave out settings that fell further than this.
+max_fall_pct = 35
+# The rules for ending a cut in exposure, from risk.toml. At each choice, the one
+# with the best average over every setting wins.
+middle_steps = ["none", "timed", "market"]
+
+# Each choice uses every day up to choose_until. The chosen settings are then
+# used from the next day to test_until.
+[[periods]]
+choose_until = 2017-12-31
+test_until = 2019-12-31
+
+[[periods]]
+choose_until = 2019-12-31
+test_until = 2021-12-31
+
+[[periods]]
+choose_until = 2021-12-31
+test_until = 2024-12-31
+
+# All must hold on the test years, after costs and tax. Approved before any
+# results for these middle steps were seen.
+[pass_rules]
+main_fund = "Momentum 30 fund" # Must be beaten by the margin
+margin_points = 2 # A year
+max_fall_pct = 35
+years_to_beat = 4 # Calendar years ahead of the main fund
+slippage_times = 2 # Must still beat every fund with this much more slippage
+market_fund = "Nifty 500 fund" # Most neighbouring settings must beat it
+start_months = 12 # Also start in each of the first months
+starts_to_beat = 9 # How many of those must beat the main fund
